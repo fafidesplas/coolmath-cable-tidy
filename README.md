@@ -4,6 +4,8 @@ A cozy, satisfying job simulator: untangle messy cables, click every plug into i
 
 **Play it:** https://fafidesplas.github.io/coolmath-cable-tidy/
 
+**First-person 3D prototype:** https://fafidesplas.github.io/coolmath-cable-tidy/fps/ (Three.js, desktop and mobile; see [fps/PLAN.md](fps/PLAN.md) and the section below)
+
 - Verlet rope physics: cables bend, hang, snag, go taut (they never stretch) and cross each other
 - Forgiving plug heads: big grab radius, always drawn on top, hover highlight, magnetic sockets, pull-to-pop, swap
 - Tools of the trade: zip ties (with tail snipping), velcro, spiral wrap, reels, cable comb, label maker, air duster, screwdriver
@@ -27,6 +29,7 @@ npm run preview   # serve the production build
 npm run test:physics  # headless physics rest test on every level
 npm run test:tangle   # messy play-throughs: what is left tangled, slack stuck beside bundles
 npm run test:tools    # plug grabbing, every tool/fixture, 3 stars reachable on every job
+npm run test:fps      # 3D prototype: rest, drag, plug, ties, 3 stars, color-blind check
 ```
 
 Requires Node 20+.
@@ -71,6 +74,21 @@ Colors are never the only cue:
 
 `npm run test:colors` (`tests/colors.test.ts`) simulates protanopia, deuteranopia and tritanopia (Machado 2009 at full severity, cross-checked with Viénot 1999 / Brettel 1997) and fails if any two colors in the same level have CIEDE2000 < 20, lightness difference |ΔL*| < 12 or luminance contrast < 1.4 under any vision type, or if symbols aren't unique. ΔE00 ≈ 10 is already "clearly different" side by side; 20 keeps thin cables distinct. A negative control checks that the old palette (blue/purple, red/green, yellow/orange) is rejected.
 
+## First-person prototype (`/fps/`)
+
+A second Vite page (`fps/index.html`) with a Three.js first-person version: stand in a small closet in front of the gear, grab plug ends with a gloved hand, pull them around (3D rope physics ported from `src/game.ts`, with the same rest / friction / island-sleeping fixes), click them into matching ports and zip-tie same-color cables. It reuses `src/palette.ts`, `src/symbols.ts` (badges and shape-coded LEDs) and `src/audio.ts`, keeps the 0–100 tidiness score and the before/after photo. 3 jobs: home router, electrical panel, datacenter rack.
+
+| Action | Desktop | Mobile |
+|---|---|---|
+| Look | mouse (pointer lock) | drag on the right half |
+| Move a little | W A S D | joystick on the left half |
+| Grab / plug in / let go | click | tap |
+| Hand nearer / further | mouse wheel | automatic |
+| Hand / zip tie | 1 / 2 | buttons |
+| Power on (finish) | F | button |
+
+Code: `fps/src/sim/` (pure TypeScript, tested headless by `npm run test:fps`), `fps/src/view/` (Three.js), `fps/src/main.ts` (UI and fixed-step loop).
+
 ## Deploy
 
-Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`. Vite `base` is `/coolmath-cable-tidy/`.
+Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`. Vite `base` is `/coolmath-cable-tidy/`; the build has two pages (`dist/index.html` and `dist/fps/index.html`).

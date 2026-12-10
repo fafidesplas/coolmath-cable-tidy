@@ -183,6 +183,7 @@ function titleScreen() {
       <div class="row"><button class="btn green" id="go-play">Play</button></div>
       <p style="font-size:12px;opacity:.55;margin-top:14px">Plug · comb · wind · wrap · zip · label · power on</p>
       <p class="a11y-note">Colorblind-friendly: every color also has its own symbol ${(Object.keys(COLORS) as ColorKey[]).map((k) => badgeSvg(k, 18)).join('')}</p>
+      <p style="margin-top:10px;font-size:12px;opacity:.6"><a href="fps/" style="color:inherit">Try the first-person 3D prototype</a></p>
     </div>`);
   $('go-play').onclick = () => { sfx.unlockAudio(); sfx.sfxUi(); levelSelect(); };
 }
