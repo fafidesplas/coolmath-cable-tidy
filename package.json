@@ -10,10 +10,15 @@
     "test:physics": "node scripts/run-ts.mjs tests/physics.test.ts",
     "test:tools": "node scripts/run-ts.mjs tests/tools.test.ts",
     "test:tangle": "node scripts/run-ts.mjs tests/tangle.test.ts",
-    "test:colors": "node scripts/run-ts.mjs tests/colors.test.ts"
+    "test:colors": "node scripts/run-ts.mjs tests/colors.test.ts",
+    "test:fps": "node scripts/run-ts.mjs tests/fps.test.ts"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "typescript": "~5.9.3",
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
